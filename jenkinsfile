@@ -1,7 +1,18 @@
-stage('Compile & Run Java') {
-    steps {
-        bat 'dir'
-        bat 'javac HelloWorld.java'
-        bat 'java HelloWorld'
+pipeline {
+    agent any
+
+    stages {
+        stage('Compile & Run Java') {
+            steps {
+                bat 'javac HelloWorld.java'
+                bat 'java HelloWorld'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'BUILD SUCCESSFUL!'
+        }
     }
 }
